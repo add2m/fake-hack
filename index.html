@@ -3,140 +3,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تفعيل خدمة الـ 5G</title>
+    <title>تسجيل الدخول - حسابات Google</title>
     <style>
         body {
-            background-color: #111;
-            color: white;
-            font-family: 'Courier New', Courier, monospace;
-            text-align: center;
-            margin: 0;
-            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
+            height: 100vh;
+            margin: 0;
             user-select: none;
         }
-        #start-btn {
-            background-color: #00ff00;
-            color: black;
-            border: none;
-            padding: 20px 40px;
-            font-size: 24px;
-            font-weight: bold;
-            border-radius: 10px;
-            cursor: pointer;
-            box-shadow: 0 0 20px #00ff00;
+        .card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
         }
+        .google-logo {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        .google-logo span:nth-child(1) { color: #4285F4; }
+        .google-logo span:nth-child(2) { color: #EA4335; }
+        .google-logo span:nth-child(3) { color: #FBBC05; }
+        .google-logo span:nth-child(4) { color: #4285F4; }
+        .google-logo span:nth-child(5) { color: #34A853; }
+        .google-logo span:nth-child(6) { color: #EA4335; }
+        
+        h2 {
+            font-size: 18px;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #5f6368;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .permissions {
+            text-align: right;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #dadce0;
+        }
+        .permissions ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .permissions li {
+            font-size: 14px;
+            color: #202124;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .permissions li::before {
+            content: "⚠️";
+            margin-left: 8px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-cancel {
+            background-color: transparent;
+            color: #1a73e8;
+        }
+        .btn-cancel:hover {
+            background-color: #f1f3f4;
+        }
+        .btn-allow {
+            background-color: #1a73e8;
+            color: white;
+        }
+        .btn-allow:hover {
+            background-color: #1557b0;
+        }
+        
         #scare-screen {
             display: none;
-            background-color: red;
-            width: 100vw;
-            height: 100vh;
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: 100;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #d32f2f;
+            color: white;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            z-index: 9999;
         }
         .scare-text {
-            color: black;
-            font-size: 40px;
+            font-size: 28px;
             font-weight: bold;
-            text-transform: uppercase;
-            animation: flash 0.5s infinite;
+            text-align: center;
+            padding: 20px;
+            animation: blink 0.3s infinite;
         }
-        @keyframes flash {
-            0% { opacity: 1; }
-            50% { opacity: 0; }
-            100% { opacity: 1; }
-        }
-        #countdown {
-            font-size: 80px;
-            color: white;
-            margin-top: 20px;
+        @keyframes blink {
+            0% { opacity: 1; color: white; }
+            50% { opacity: 0; color: black; }
+            100% { opacity: 1; color: white; }
         }
     </style>
 </head>
 <body>
 
-    <button id="start-btn" onclick="startUltimatePrank()">اضغط لتفعيل إنترنت 5G مجاناً</button>
+    <div class="card" id="consent-card">
+        <div class="google-logo">
+            <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+        </div>
+        <h2>تطبيق Android System Update يطلب الوصول لجهازك</h2>
+        <p>سيسمح هذا للتطبيق بالقيام بالإجراءات التالية نيابة عنك:</p>
+        
+        <div class="permissions">
+            <ul>
+                <li>الحصول على صلاحيات المسؤول (Owner)</li>
+                <li>التحكم الكامل في جميع ملفات وتطبيقات الجهاز</li>
+                <li>إمكانية مسح أو قفل الجهاز عن بُعد</li>
+            </ul>
+        </div>
+        
+        <p style="font-size: 12px; color: #70757a; text-align: right;">تأكد من أنك تثق بهذا التحديث. من خلال النقر على "السماح"، فإنك تمنح التحديث حق الوصول الكامل.</p>
+        
+        <div class="buttons">
+            <button class="btn btn-cancel" onclick="fakeCancel()">إلغاء</button>
+            <button class="btn btn-allow" onclick="executePrank()">السماح</button>
+        </div>
+    </div>
 
     <div id="scare-screen">
-        <div class="scare-text">⚠️ SYSTEM COMPROMISED ⚠️</div>
-        <div class="scare-text" style="font-size: 25px; margin-top: 20px;">Wiping All Data In:</div>
-        <div id="countdown">10</div>
+        <div class="scare-text">⚠️ تم نقل ملكية الجهاز بنجاح ⚠️</div>
+        <div style="font-size: 20px; margin-top: 20px;">جاري تشفير وفرمتة جميع البيانات...</div>
     </div>
 
     <script>
-        let audioCtx;
+        function fakeCancel() {
+            alert("⚠️ تحذير: لا يمكن الإلغاء. هذا التحديث أمني وإجباري للنظام.");
+        }
 
-        function startUltimatePrank() {
-            // 1. الدخول في وضع الشاشة الكاملة عشان ميعرفش يخرج بسهولة
+        function executePrank() {
             let elem = document.documentElement;
-            if (elem.requestFullscreen) {
-                elem.requestFullscreen();
-            } else if (elem.webkitRequestFullscreen) { /* Safari */
-                elem.webkitRequestFullscreen();
-            } else if (elem.msRequestFullscreen) { /* IE11 */
-                elem.msRequestFullscreen();
-            }
+            if (elem.requestFullscreen) elem.requestFullscreen();
+            else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
 
-            // إخفاء زرار البداية وإظهار الشاشة الحمراء المرعبة
-            document.getElementById("start-btn").style.display = "none";
+            document.getElementById("consent-card").style.display = "none";
             document.getElementById("scare-screen").style.display = "flex";
 
-            // 2. تشغيل صوت إنذار مزعج جداً برمجياً
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            let oscillator = audioCtx.createOscillator();
-            let gainNode = audioCtx.createGain();
-            
-            oscillator.type = 'square';
-            oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); // تردد عالي
-            
-            // عمل تأثير الإنذار (سارينة)
-            setInterval(() => {
-                oscillator.frequency.value = oscillator.frequency.value === 800 ? 1200 : 800;
-            }, 300);
-
-            oscillator.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            oscillator.start();
-
-            // 3. تشغيل الهزاز بأقصى قوة
             if (navigator.vibrate) {
-                navigator.vibrate([1000, 200, 1000, 200, 1000, 200, 3000]);
+                navigator.vibrate([800, 200, 800, 200, 2000]);
             }
 
-            // 4. نطق رسالة مرعبة بصوت الموبايل
-            let msg = new SpeechSynthesisUtterance("Warning. Your device has been hacked. Deleting all files now.");
-            msg.lang = 'en-US';
-            msg.rate = 0.9;
-            window.speechSynthesis.speak(msg);
+            // بعد 6 ثواني تظهر رسالة المقلب
+            setTimeout(() => {
+                document.getElementById("scare-screen").innerHTML = "<h1 style='color: white; text-align: center;'>GOTCHA! 💀<br><br>ده مقلب يا مغفل 😂</h1><p style='color: #aaa; font-size: 14px;'>جاري إنهاء النظام...</p>";
+                document.getElementById("scare-screen").style.backgroundColor = "black";
+            }, 6000);
 
-            // 5. العد التنازلي الوهمي
-            let timeLeft = 10;
-            let timer = setInterval(() => {
-                timeLeft--;
-                document.getElementById("countdown").innerText = timeLeft;
+            // بعد 20 ثانية من بداية المقلب (يعني 14 ثانية بعد رسالة Gotcha)
+            setTimeout(() => {
+                // الخروج من الشاشة الكاملة
+                if (document.exitFullscreen) document.exitFullscreen();
                 
-                if (timeLeft <= 0) {
-                    clearInterval(timer);
-                    oscillator.stop(); // توقيف السارينة
-                    
-                    // الرسالة الجديدة اللي هتظهر في النهاية
-                    document.getElementById("scare-screen").innerHTML = "<h1 style='color: red; font-size: 50px;'>تم تسريب جميع معلوماتك يا مغفل 💀</h1>";
-                    document.getElementById("scare-screen").style.backgroundColor = "black";
-                    
-                    if (document.exitFullscreen) {
-                        document.exitFullscreen(); // الخروج من الشاشة الكاملة
-                    }
-                }
-            }, 1000);
+                // محاولة قفل المتصفح
+                window.close();
+                
+                // الخطة البديلة: تحويله لموقع جوجل الحقيقي لو المتصفح رفض القفل
+                window.location.href = "https://www.google.com";
+            }, 20000); // 20000 مللي ثانية = 20 ثانية
         }
     </script>
 
